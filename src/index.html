@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>ARJO Timer</title><link rel="icon" href="../assets/icon-64.png"><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="topbar"><button id="menuBtn" class="icon-btn" aria-label="Open menu" aria-expanded="false" title="Menu">☰</button>
+<img class="brand-icon" src="../assets/icon-64.png" alt="">
+<div class="brand-text"><h1>ARJO Timer</h1><p>World clock, stopwatch with laps, and countdown — fully offline</p></div></header>
+<div id="backdrop" class="backdrop" hidden></div>
+<aside id="drawer" class="drawer" aria-label="Menu">
+<div class="drawer-head"><img class="brand-icon" src="../assets/icon-64.png" alt=""><strong>ARJO Timer</strong>
+<button id="drawerClose" class="icon-btn" aria-label="Close menu">✕</button></div>
+<nav class="drawer-nav"><button data-view="main" class="nav-item is-active">Timer</button><button data-view="guide" class="nav-item">Guide</button></nav>
+<div class="arj-menu-foot"><nav class="arj-links" aria-label="A.R.J links"><a href="https://github.com/ARJ-CODEX" target="_blank" rel="noopener noreferrer" aria-label="A.R.J on GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a href="https://arj-apps.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="A.R.J apps" title="A.R.J apps"><img src="../assets/arj-home.webp" alt=""></a><a href="https://arj-donate.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Support A.R.J" title="Support A.R.J"><img src="../assets/arj-donate.webp" alt=""></a></nav><p class="arj-copy">© A.R.J</p></div></aside>
+<main id="main">
+
+<section id="view-main" class="view is-active" aria-label="Timer">
+<div class="panel"><h3>World clock</h3>
+<div class="toolbar"><label class="grow">Add city<select id="zoneSelect"></select></label>
+<button id="addZone" class="btn btn-gold">Add clock</button>
+<span id="localClock" class="muted" role="status"></span></div>
+<div id="clocks" class="clock-grid"></div></div>
+<div class="form-row">
+<div class="panel col-wide"><h3>Stopwatch</h3>
+<p id="swDisplay" class="big-time">00:00.0</p>
+<div class="toolbar"><button id="swToggle" class="btn btn-gold">Start</button>
+<button id="swLap" class="btn btn-ghost" disabled>Lap</button>
+<button id="swReset" class="btn btn-ghost">Reset</button>
+<button id="swCopy" class="btn btn-ghost">Copy laps</button></div>
+<div id="lapList" class="card-list"></div></div>
+<div class="panel col-wide"><h3>Countdown</h3>
+<p id="cdDisplay" class="big-time">05:00</p>
+<div class="form-row">
+<label>Minutes<input id="cdMin" type="number" min="0" max="1440" step="1" value="5"></label>
+<label>Seconds<input id="cdSec" type="number" min="0" max="59" step="1" value="0"></label></div>
+<div class="toolbar"><button class="btn btn-ghost" data-preset="60">1 min</button>
+<button class="btn btn-ghost" data-preset="300">5 min</button>
+<button class="btn btn-ghost" data-preset="600">10 min</button>
+<button class="btn btn-ghost" data-preset="1500">25 min</button></div>
+<div class="toolbar"><button id="cdToggle" class="btn btn-gold">Start countdown</button>
+<button id="cdReset" class="btn btn-ghost">Reset</button>
+<span id="cdStatus" class="muted" role="status"></span></div></div>
+</div>
+</section>
+
+<section id="view-guide" class="view guide" aria-label="Guide"><h2>Guide</h2><p><strong>World clock:</strong> pick a city and add its clock; clocks update every second, show the date and UTC offset, and are remembered on this device. Remove a clock with its button. Times come from your system timezone database, including daylight-saving rules.</p><p><strong>Stopwatch:</strong> start, pause, and record laps. Each lap shows the lap time and the total; copy laps puts a plain-text list on the clipboard. Reset asks first when laps exist.</p><p><strong>Countdown:</strong> set minutes and seconds or tap a preset, then start. Pause and resume keep the remaining time exact. At zero the app beeps and flashes the display — keep the window open, as timers pause if the app is closed.</p></section>
+</main>
+<footer class="arj-footer"><nav class="arj-links" aria-label="A.R.J links"><a href="https://github.com/ARJ-CODEX" target="_blank" rel="noopener noreferrer" aria-label="A.R.J on GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a href="https://arj-apps.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="A.R.J apps" title="A.R.J apps"><img src="../assets/arj-home.webp" alt=""></a><a href="https://arj-donate.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Support A.R.J" title="Support A.R.J"><img src="../assets/arj-donate.webp" alt=""></a></nav><p class="arj-copy">© A.R.J</p></footer>
+<script src="core.js"></script><script src="renderer.js"></script>
+</body></html>
